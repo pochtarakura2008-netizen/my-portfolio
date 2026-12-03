@@ -43,44 +43,39 @@ button:hover, #home > a:hover { background-color: var(--hover-color); color: var
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
 footer { border-top: 1px solid var(--border-color); border-bottom: none; }
 
-/* Практичне заняття 6: Flexbox */
-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
-nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; }
-nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; }
+
+/* Практичне заняття 8: mobile-first */
+body { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "sidebar" "main" "footer"; gap: 1rem; overflow-wrap: anywhere; }
+header { grid-area: header; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding: 1rem; }
+nav, nav ul { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; margin: 0; }
 nav li { margin: 0; }
-.project-cards { display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; }
-.project-cards article { flex: 1 1 280px; min-width: 0; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; overflow-wrap: anywhere; }
-.project-cards article img { width: 100%; height: auto; margin: 0; }
+.sidebar { grid-area: sidebar; margin: 0 1rem; padding: 1rem; background-color: var(--surface-color); border-radius: .75rem; align-self: start; }
+main { grid-area: main; width: 100%; min-width: 0; max-width: 100%; margin: 0; padding: 0 1rem; }
+footer { grid-area: footer; padding: 1rem; }
+section { padding: 1.25rem; margin-bottom: 1rem; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.15rem; }
+.project-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.project-cards article { min-width: 0; margin: 0; padding: 1rem; display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; }
+.project-cards article img { width: 100%; max-width: 100%; height: auto; margin: 0; }
 .project-cards article h3, .project-cards article p { margin: 0; }
 .project-cards article a { margin-top: auto; }
-@media (max-width: 600px) {
-    header, nav, nav ul { flex-direction: column; align-items: flex-start; }
-    .project-cards article { flex-basis: 100%; }
+img { max-width: 100%; height: auto; }
+input, select, textarea { min-width: 0; max-width: 100%; }
+@media (min-width: 768px) {
+    header { flex-direction: row; justify-content: space-between; align-items: center; flex-wrap: wrap; padding: 1.5rem; }
+    nav, nav ul { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1rem; }
+    .project-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+    section { padding: 2rem; }
+    h1 { font-size: 2.25rem; }
+    h2 { font-size: 1.8rem; }
 }
-
-/* Практичне заняття 7: CSS Grid */
-body {
-    display: grid;
-    grid-template-columns: minmax(180px, 1fr) minmax(0, 4fr);
-    grid-template-areas: "header header" "sidebar main" "footer footer";
-    gap: 24px;
-}
-header { grid-area: header; padding: 24px; }
-.sidebar { grid-area: sidebar; padding: 24px; margin-left: 24px; background-color: var(--surface-color); border-radius: 12px; align-self: start; overflow-wrap: anywhere; }
-main { grid-area: main; width: 100%; min-width: 0; margin: 0; padding: 0 24px 0 0; }
-footer { grid-area: footer; padding: 24px; }
-.project-cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    align-items: stretch;
-}
-/* Grid керує рядками й колонками, Flexbox — навігацією та вмістом карток. */
-@media (max-width: 800px) {
-    body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "sidebar" "main" "footer"; }
-    .sidebar { margin: 0 24px; }
-    main { padding: 0 24px; }
-}
-@media (max-width: 600px) {
-    .project-cards { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1200px) {
+    body { grid-template-columns: minmax(12rem, 1fr) minmax(0, 4fr); grid-template-areas: "header header" "sidebar main" "footer footer"; gap: 2rem; }
+    header, footer { padding: 2rem 3rem; }
+    .sidebar { margin: 0 0 0 2rem; padding: 1.5rem; }
+    main { padding: 0 2rem 0 0; }
+    section { padding: 2.5rem; margin-bottom: 2rem; }
+    h1 { font-size: 2.5rem; }
 }
