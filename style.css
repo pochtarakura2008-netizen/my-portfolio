@@ -57,3 +57,30 @@ nav li { margin: 0; }
     header, nav, nav ul { flex-direction: column; align-items: flex-start; }
     .project-cards article { flex-basis: 100%; }
 }
+
+/* Практичне заняття 7: CSS Grid */
+body {
+    display: grid;
+    grid-template-columns: minmax(180px, 1fr) minmax(0, 4fr);
+    grid-template-areas: "header header" "sidebar main" "footer footer";
+    gap: 24px;
+}
+header { grid-area: header; padding: 24px; }
+.sidebar { grid-area: sidebar; padding: 24px; margin-left: 24px; background-color: var(--surface-color); border-radius: 12px; align-self: start; overflow-wrap: anywhere; }
+main { grid-area: main; width: 100%; min-width: 0; margin: 0; padding: 0 24px 0 0; }
+footer { grid-area: footer; padding: 24px; }
+.project-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+}
+/* Grid керує рядками й колонками, Flexbox — навігацією та вмістом карток. */
+@media (max-width: 800px) {
+    body { grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "sidebar" "main" "footer"; }
+    .sidebar { margin: 0 24px; }
+    main { padding: 0 24px; }
+}
+@media (max-width: 600px) {
+    .project-cards { grid-template-columns: minmax(0, 1fr); }
+}
