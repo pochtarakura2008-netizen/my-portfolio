@@ -42,3 +42,18 @@ button, #home > a { display: inline-block; background-color: var(--primary-color
 button:hover, #home > a:hover { background-color: var(--hover-color); color: var(--surface-color); }
 a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 3px; }
 footer { border-top: 1px solid var(--border-color); border-bottom: none; }
+
+/* Практичне заняття 6: Flexbox */
+header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; }
+nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin: 0; }
+nav li { margin: 0; }
+.project-cards { display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch; }
+.project-cards article { flex: 1 1 280px; min-width: 0; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; overflow-wrap: anywhere; }
+.project-cards article img { width: 100%; height: auto; margin: 0; }
+.project-cards article h3, .project-cards article p { margin: 0; }
+.project-cards article a { margin-top: auto; }
+@media (max-width: 600px) {
+    header, nav, nav ul { flex-direction: column; align-items: flex-start; }
+    .project-cards article { flex-basis: 100%; }
+}
