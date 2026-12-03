@@ -46,11 +46,13 @@
             <h2>Проєкти</h2>
             <article>
                 <h3>Особисте портфоліо</h3>
+                <img src="portfolio.svg" alt="Макет головної сторінки портфоліо з навігацією та блоком представлення" width="640" height="360">
                 <p>Навчальний вебсайт для представлення навичок та робіт.</p>
                 <a href="https://github.com/pochtarakura2008-netizen/my-portfolio">Репозиторій проєкту</a>
             </article>
             <article>
                 <h3>Концепція портфоліо</h3>
+                <img src="concept.svg" alt="Ілюстрація макета концепції вебпроєкту" width="640" height="360">
                 <p>Опис ідеї, цільової аудиторії та структури майбутнього сайту.</p>
                 <a href="https://github.com/pochtarakura2008-netizen/my-portfolio/blob/main/CONCEPT.md">Переглянути концепцію</a>
             </article>
@@ -59,6 +61,22 @@
         <section id="contacts">
             <h2>Контакти</h2>
             <p>Мій профіль: <a href="https://github.com/pochtarakura2008-netizen">GitHub</a>.</p>
+            <form action="#contacts" method="post" onsubmit="event.preventDefault(); document.getElementById('form-status').textContent = 'Демонстрація: поля заповнено коректно. Повідомлення не надіслано.';">
+                <p><label for="name">Ім’я</label><br>
+                <input type="text" id="name" name="name" placeholder="Ваше ім’я" required></p>
+                <p><label for="email">Електронна пошта</label><br>
+                <input type="email" id="email" name="email" placeholder="name@example.com" required></p>
+                <p><label for="topic">Тема звернення</label><br>
+                <select id="topic" name="topic">
+                    <option value="project">Співпраця</option>
+                    <option value="feedback">Відгук</option>
+                    <option value="other">Інше</option>
+                </select></p>
+                <p><label for="message">Повідомлення</label><br>
+                <textarea id="message" name="message" rows="5" placeholder="Напишіть повідомлення" required></textarea></p>
+                <button type="submit">Надіслати</button>
+                <p id="form-status" role="status"></p>
+            </form>
         </section>
     </main>
     <!-- Нижня частина сторінки -->
